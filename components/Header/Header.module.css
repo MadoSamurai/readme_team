@@ -1,1 +1,431 @@
+.header {
+  position: relative;
+  width: 100%;
+  min-width: 320px;
+  background-color: #fbf5ff;
+  color: #000000;
+}
 
+.container {
+  width: 100%;
+  min-width: 320px;
+  max-width: 375px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #000000;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+}
+
+.logo:hover {
+  opacity: 0.75;
+}
+
+.logoIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.desktopRight {
+  display: none;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #000000;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.navLink:hover {
+  color: #9a00ff;
+}
+
+.authActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.authUserBlock {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.userGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.userInfo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #000000;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.userInfo:hover {
+  opacity: 0.75;
+}
+
+.avatarImg,
+.avatarFallback {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.avatarImg {
+  object-fit: cover;
+}
+
+.avatarFallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e2dce8;
+  color: #55505e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.userName {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.userDivider {
+  width: 1px;
+  height: 20px;
+  background-color: #dcd5e3;
+  flex-shrink: 0;
+}
+
+.logoutBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #000000;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.logoutBtn:hover {
+  color: #9a00ff;
+}
+
+.logoutIcon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Buttons */
+.primaryBtn,
+.secondaryBtn,
+.tabletPublishBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.primaryBtn,
+.tabletPublishBtn {
+  background-color: #9a00ff;
+  border: 1px solid #9a00ff;
+  color: #ffffff;
+}
+
+.primaryBtn:hover,
+.tabletPublishBtn:hover {
+  background-color: #8200d9;
+  border-color: #8200d9;
+}
+
+.secondaryBtn {
+  background-color: #eee9f2;
+  border: 1px solid #dcd5e3;
+  color: #000000;
+}
+
+.secondaryBtn:hover {
+  background-color: #e3dbe9;
+  border-color: #c9bfd2;
+}
+
+.primaryBtn:active,
+.secondaryBtn:active,
+.tabletPublishBtn:active,
+.burgerBtn:active,
+.closeBtn:active,
+.logoutBtn:active {
+  transform: scale(0.98);
+}
+
+.mobileControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tabletPublishBtn {
+  display: none;
+}
+
+.burgerBtn,
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid #dcd5e3;
+  background-color: #eee9f2;
+  color: #000000;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.burgerBtn:hover,
+.closeBtn:hover {
+  background-color: #e3dbe9;
+  border-color: #c9bfd2;
+}
+
+.menuIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: rgba(0, 0, 0, 0.35);
+  overflow-y: auto;
+  animation: fadeIn 0.2s ease;
+}
+
+.modalPanel {
+  width: 100%;
+  min-width: 320px;
+  max-width: 375px;
+  min-height: 520px;
+  background-color: #fbf5ff;
+  color: #000000;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  box-sizing: border-box;
+  animation: slideDown 0.2s ease;
+}
+
+.modalTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  min-height: 64px;
+  box-sizing: border-box;
+}
+
+.modalBody {
+  padding: 28px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.modalNavList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modalNavLink {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #000000;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.modalNavLink:hover {
+  color: #9a00ff;
+}
+
+.modalGuestActions,
+.modalAuthBlock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.modalFullBtn {
+  width: 100%;
+  height: 40px;
+}
+
+.modalUserRow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 375px) {
+  .container,
+  .modalPanel {
+    width: 375px;
+    max-width: 375px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: 768px;
+    max-width: 768px;
+    padding: 16px 32px;
+    min-height: 72px;
+  }
+
+  .logoText {
+    font-size: 20px;
+  }
+
+  .tabletPublishBtn {
+    display: inline-flex;
+    height: 36px;
+    padding: 0 20px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+
+  .burgerBtn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .modalPanel {
+    width: 375px;
+    max-width: 375px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    width: 1440px;
+    max-width: 1440px;
+    padding: 18px 64px;
+    min-height: 76px;
+  }
+
+  .mobileControls,
+  .modalBackdrop {
+    display: none;
+  }
+
+  .desktopRight {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+}

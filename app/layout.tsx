@@ -5,6 +5,10 @@ import './globals.css';
 import React from 'react';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
+import TanstackProvider from "@/components/TanStackProvider/TanStackProvider";
+import AuthProvider from "@/components/AuthProvider/AuthProvider";
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools/production';
+
 
 const interFonts = Inter({
   weight: '400',
@@ -17,28 +21,25 @@ export const metadata: Metadata = {
   title: 'ReadMe Team App',
   description: 'App for your thoughts and inspiration',
 };
+
 interface RootLayoutProps {
   children: React.ReactNode;
   modal: React.ReactNode;
-}
+};
+
 export default function RootLayout({ children, modal }: RootLayoutProps) {
   return (
     <html lang="en" className={` ${interFonts.variable}`}>
       <body>
-        <header>
-          <div className="container">
+        <TanstackProvider>
+          <AuthProvider>
+            <ReactQueryDevtools initialIsOpen={false} />
             <Header />
-          </div>
-        </header>
-        <main>
-          <div className="container">{children}</div>
-        </main>
-        <footer>
-          <div className="container">
+            {children}
             <Footer />
-          </div>
-        </footer>
-        {modal}
+            {modal}
+          </AuthProvider>
+        </TanstackProvider>
       </body>
     </html>
   );
