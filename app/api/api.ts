@@ -1,6 +1,6 @@
 import axios from 'axios';
 
 export const api = axios.create({
-  baseURL: '',
+  baseURL: 'https://readmeteam-back.onrender.com/api',
   withCredentials: true,
 });
