@@ -5,10 +5,10 @@ import './globals.css';
 import React from 'react';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
-import TanstackProvider from "@/components/TanStackProvider/TanStackProvider";
-import AuthProvider from "@/components/AuthProvider/AuthProvider";
+import TanstackProvider from '@/components/TanStackProvider/TanStackProvider';
+import AuthProvider from '@/components/AuthProvider/AuthProvider';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools/production';
-
+import { ToastContainer } from 'react-toastify';
 
 const interFonts = Inter({
   weight: '400',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 interface RootLayoutProps {
   children: React.ReactNode;
   modal: React.ReactNode;
-};
+}
 
 export default function RootLayout({ children, modal }: RootLayoutProps) {
   return (
@@ -38,6 +38,7 @@ export default function RootLayout({ children, modal }: RootLayoutProps) {
             {children}
             <Footer />
             {modal}
+            <ToastContainer />
           </AuthProvider>
         </TanstackProvider>
       </body>
