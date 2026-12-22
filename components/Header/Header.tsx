@@ -15,13 +15,13 @@ export interface NavItem {
 const DEFAULT_DESKTOP_NAV_ITEMS: NavItem[] = [
   { label: 'Головна', href: '/' },
   { label: 'Статті', href: '/articles' },
-  { label: 'Щоденці', href: '/diaries' },
+  { label: 'Щоденці', href: '/autors' },
 ];
 
 const DEFAULT_MOBILE_NAV_ITEMS: NavItem[] = [
   { label: 'Головна', href: '/' },
-  { label: 'Історії', href: '/stories' },
-  { label: 'Щоденці', href: '/diaries' },
+  { label: 'Статті', href: '/articles' },
+  { label: 'Щоденці', href: '/autors' },
 ];
 
 export interface HeaderProps {
@@ -32,6 +32,8 @@ export interface HeaderProps {
   publishArticleHref?: string;
   loginHref?: string;
   registerHref?: string;
+  articleHref?: string;
+  autorsHref?: string;
 }
 
 function BookmarkLogoIcon() {
@@ -113,6 +115,8 @@ export function Header({
   publishArticleHref = '/articles/new',
   loginHref = '/auth/login',
   registerHref = '/auth/register',
+  articleHref = '/articles',
+  autorsHref = '/autors',
 }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isAuthenticated, user, clearIsAuthenticated } = useAuth();
