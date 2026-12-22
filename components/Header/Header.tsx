@@ -116,8 +116,8 @@ export function Header({
   profileHref = '/profile',
   publishStoryHref = '/stories/new',
   publishArticleHref = '/articles/new',
-  loginHref = '/login',
-  registerHref = '/register',
+  loginHref = '/auth/login',
+  registerHref = '/auth/register',
 }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -210,7 +210,10 @@ export function Header({
                         className={styles.avatarImg}
                       />
                     ) : (
-                      <span className={styles.avatarFallback} aria-hidden="true">
+                      <span
+                        className={styles.avatarFallback}
+                        aria-hidden="true"
+                      >
                         {userInitial}
                       </span>
                     )}
@@ -341,7 +344,10 @@ export function Header({
                           className={styles.avatarImg}
                         />
                       ) : (
-                        <span className={styles.avatarFallback} aria-hidden="true">
+                        <span
+                          className={styles.avatarFallback}
+                          aria-hidden="true"
+                        >
                           {userInitial}
                         </span>
                       )}
