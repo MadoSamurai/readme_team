@@ -1,5 +1,9 @@
 import React from 'react';
 
 export default function page() {
-  return <div>page profile</div>;
+  return (
+    <main>
+      <div className="container">page profile</div>
+    </main>
+  );
 }

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import styles from './Header.module.css';
 import { useAuth } from '@/lib/store/authStore';
 import { logout } from '@/lib/api/clientApi';
+import { useRouter } from 'next/navigation';
 
 export interface NavItem {
   label: string;
@@ -114,18 +115,19 @@ export function Header({
   registerHref = '/auth/register',
 }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { isAuthenticated, user, clearIsAuthenticated} = useAuth();
+  const { isAuthenticated, user, clearIsAuthenticated } = useAuth();
   const userName = user?.username || "Ім'я";
   const userAvatarUrl = user?.avatar || '';
-
 
   const openMenu = () => setIsMenuOpen(true);
   const closeMenu = () => setIsMenuOpen(false);
 
+  const router = useRouter();
   const handleLogout = () => {
     closeMenu();
     clearIsAuthenticated();
     logout();
+    router.push(loginHref);
   };
 
   useEffect(() => {

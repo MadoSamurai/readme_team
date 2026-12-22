@@ -16,12 +16,10 @@ export async function GET() {
     }
 
     if (refreshToken) {
-      console.log(cookieStore.toString());
-      const apiRes = await api.post<SessionResponse>('auth/refresh', {
+      const apiRes = await api.get<SessionResponse>('auth/refresh', {
         headers: {
           Cookie: cookieStore.toString(),
         },
-        body: {},
       });
 
       const setCookie = apiRes.headers['set-cookie'];
