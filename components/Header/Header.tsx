@@ -115,8 +115,6 @@ export function Header({
   publishArticleHref = '/articles/new',
   loginHref = '/auth/login',
   registerHref = '/auth/register',
-  articleHref = '/articles',
-  autorsHref = '/autors',
 }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isAuthenticated, user, clearIsAuthenticated } = useAuth();
