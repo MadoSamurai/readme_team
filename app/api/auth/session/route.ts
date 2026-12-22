@@ -4,22 +4,24 @@ import { api } from '@/app/api/api';
 import { parseSetCookie } from 'cookie';
 import { isAxiosError } from 'axios';
 import { logErrorResponse } from '@/app/api/_utils/utils';
+import { SessionResponse } from '@/lib/api/clientApi';
 
 export async function GET() {
   try {
     const cookieStore = await cookies();
     const accessToken = cookieStore.get('accessToken')?.value;
     const refreshToken = cookieStore.get('refreshToken')?.value;
-
     if (accessToken) {
       return NextResponse.json({ success: true });
     }
 
     if (refreshToken) {
-      const apiRes = await api.get('auth/refresh', {
+      console.log(cookieStore.toString());
+      const apiRes = await api.post<SessionResponse>('auth/refresh', {
         headers: {
           Cookie: cookieStore.toString(),
         },
+        body: {},
       });
 
       const setCookie = apiRes.headers['set-cookie'];

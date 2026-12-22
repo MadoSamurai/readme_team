@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import styles from './Header.module.css';
+import { useAuth } from '@/lib/store/authStore';
+import { logout } from '@/lib/api/clientApi';
 
 export interface NavItem {
   label: string;
@@ -22,10 +24,6 @@ const DEFAULT_MOBILE_NAV_ITEMS: NavItem[] = [
 ];
 
 export interface HeaderProps {
-  isAuthenticated?: boolean;
-  userName?: string;
-  userAvatarUrl?: string;
-  onLogout?: () => void;
   navItems?: NavItem[];
   mobileNavItems?: NavItem[];
   profileHref?: string;
@@ -107,10 +105,6 @@ function LogoutIcon() {
 }
 
 export function Header({
-  isAuthenticated = false,
-  userName = "Ім'я",
-  userAvatarUrl,
-  onLogout,
   navItems = DEFAULT_DESKTOP_NAV_ITEMS,
   mobileNavItems = DEFAULT_MOBILE_NAV_ITEMS,
   profileHref = '/profile',
@@ -120,13 +114,18 @@ export function Header({
   registerHref = '/auth/register',
 }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { isAuthenticated, user, clearIsAuthenticated} = useAuth();
+  const userName = user?.username || "Ім'я";
+  const userAvatarUrl = user?.avatar || '';
+
 
   const openMenu = () => setIsMenuOpen(true);
   const closeMenu = () => setIsMenuOpen(false);
 
   const handleLogout = () => {
     closeMenu();
-    onLogout?.();
+    clearIsAuthenticated();
+    logout();
   };
 
   useEffect(() => {
